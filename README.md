@@ -29,6 +29,38 @@ A production-ready Retrieval-Augmented Generation (RAG) chatbot that answers que
                      └──────────────┘
 ```
 
+### How RAG Works: Two AI Models
+
+This chatbot uses **two separate AI models** for different purposes:
+
+**1. HuggingFace BERT (Embeddings) 🔍**
+- **Model:** `sentence-transformers/all-MiniLM-L6-v2`
+- **Purpose:** Convert text into 384-dimensional vectors for similarity search
+- **Runs:** Locally on your machine (free, no API calls)
+- **Role:** The "librarian" that finds relevant document chunks
+
+**2. Google Gemini (Answer Generation) 💬**
+- **Model:** `gemini-2.5-flash`
+- **Purpose:** Generate natural language answers from context
+- **Runs:** Via API calls to Google's servers
+- **Role:** The "reader" that understands and generates answers
+
+**Complete Flow:**
+```
+PDF Upload → Extract Text → Split into Chunks
+    ↓
+HuggingFace BERT → Convert to Vectors → Store in FAISS
+    ↓
+User Question → BERT Embedding → Find Similar Chunks
+    ↓
+Top 5 Chunks + Question → Gemini API → Generate Answer
+```
+
+**Why Both?**
+- **BERT** is perfect for fast, local similarity search (free)
+- **Gemini** excels at understanding context and generating natural answers
+- Together they create a powerful RAG system!
+
 ## Tech Stack
 
 ### Backend
@@ -222,27 +254,3 @@ Modify in `backend/embeddings.py`:
 def __init__(self, model_name: str = 'sentence-transformers/all-MiniLM-L6-v2'):
 ```
 
-## Troubleshooting
-
-### Backend won't start
-- Ensure Python 3.8+ is installed
-- Check that all dependencies are installed: `pip install -r requirements.txt`
-- Verify GEMINI_API_KEY is set in `.env`
-
-### Frontend won't connect to backend
-- Ensure backend is running on port 8000
-- Check CORS settings in `backend/main.py`
-- Verify API_BASE_URL in `frontend/src/services/api.js`
-
-### PDF upload fails
-- Ensure file is a valid PDF
-- Check file size (large PDFs may take longer)
-- Verify `uploads/` directory exists and is writable
-
-## License
-
-MIT License - feel free to use this project for learning or production!
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
