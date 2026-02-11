@@ -6,13 +6,13 @@ A production-ready Retrieval-Augmented Generation (RAG) chatbot that answers que
 
 ## Features
 
-- 📄 **PDF Processing**: Upload and process PDF documents with automatic text extraction
-- 🔍 **Semantic Search**: FAISS-powered vector similarity search for accurate retrieval
-- 🤖 **AI-Powered Answers**: Context-aware responses using Google Gemini API
-- 📚 **Source Citations**: Every answer includes references to source documents and pages
-- 💬 **Modern Chat UI**: Beautiful, responsive chat interface with glassmorphism design
-- 🎯 **Drag & Drop**: Easy PDF upload with drag-and-drop support
-- ⚡ **Real-time**: Instant question answering with typing indicators
+- **PDF Processing**: Upload and process PDF documents with automatic text extraction
+- **Semantic Search**: FAISS-powered vector similarity search for accurate retrieval
+- **AI-Powered Answers**: Context-aware responses using Google Gemini API
+- **Source Citations**: Every answer includes references to source documents and pages
+- **Modern Chat UI**: Beautiful, responsive chat interface with glassmorphism design
+- **Drag & Drop**: Easy PDF upload with drag-and-drop support
+- **Real-time**: Instant question answering with typing indicators
 
 ## Architecture
 
